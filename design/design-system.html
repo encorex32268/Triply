@@ -1,0 +1,2018 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark" data-platform="ios">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Triply — Dusk Cinema 完整設計系統 (Design System)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-sans: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 24px;
+    }
+
+    html[data-theme="dark"] {
+      --bg-canvas: #0A0B0E;
+      --bg-surface: #14161B;
+      --bg-elevated: #1C1F26;
+      --glass-fill: rgba(255, 255, 255, 0.06);
+      --glass-strong: rgba(255, 255, 255, 0.12);
+      --hairline: rgba(255, 255, 255, 0.12);
+      --ink-primary: #F7F5F0;
+      --ink-secondary: #9CA3AF;
+      --ink-muted: #6B7280;
+      --cta-bg: #F7F5F0;
+      --cta-ink: #0A0B0E;
+      --success: #34D399;
+      --danger: #FB7185;
+      --warning: #FBBF24;
+      --info: #60A5FA;
+      --shadow-card: 0 18px 44px rgba(0, 0, 0, 0.45);
+      --bar-bg: rgba(10, 11, 14, 0.88);
+    }
+
+    html[data-theme="light"] {
+      --bg-canvas: #F7F6F3;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #EFECE6;
+      --glass-fill: rgba(10, 11, 14, 0.04);
+      --glass-strong: rgba(10, 11, 14, 0.08);
+      --hairline: rgba(10, 11, 14, 0.10);
+      --ink-primary: #0A0B0E;
+      --ink-secondary: #52555E;
+      --ink-muted: #7C808B;
+      --cta-bg: #0A0B0E;
+      --cta-ink: #F7F5F0;
+      --success: #15803D;
+      --danger: #E11D48;
+      --warning: #B45309;
+      --info: #2563EB;
+      --shadow-card: 0 12px 32px rgba(10, 11, 14, 0.07);
+      --bar-bg: rgba(247, 246, 243, 0.90);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    button, input, select { font-family: inherit; }
+
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--ink-primary);
+      outline-offset: 2px;
+    }
+
+    /* Sticky Top Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bar-bg);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .top-bar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 18px;
+    }
+
+    .top-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .nav-pill-link:hover { background: var(--glass-strong); }
+
+    .sys-brand {
+      display: flex;
+      flex-direction: column;
+      margin-left: 6px;
+    }
+
+    .sys-brand-title { font-size: 14.5px; font-weight: 700; }
+    .sys-brand-sub { font-size: 11.5px; color: var(--ink-secondary); }
+
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .seg-btn:hover { color: var(--ink-primary); }
+
+    .seg-btn.active {
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+    }
+
+    /* Main Layout with Sidebar */
+    .layout-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 76px;
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sidebar-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      padding: 6px 10px 4px;
+    }
+
+    .side-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 10px;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .side-link:hover, .side-link.active {
+      background: var(--glass-fill);
+      color: var(--ink-primary);
+    }
+
+    .content-col {
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+      min-width: 0;
+    }
+
+    .ds-section {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      scroll-margin-top: 84px;
+    }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .sec-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 4px;
+    }
+
+    .sec-desc {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 14px;
+    }
+
+    /* Platform Specs Table */
+    .spec-table-wrap { overflow-x: auto; }
+
+    table.spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    .spec-table th, .spec-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--hairline);
+      vertical-align: top;
+    }
+
+    .spec-table th {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--glass-fill);
+    }
+
+    .spec-table tr:last-child td { border-bottom: none; }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--glass-fill);
+      border: 1px solid var(--hairline);
+      color: var(--ink-secondary);
+    }
+
+    /* Color Cards */
+    .color-group-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      margin: 6px 0 0;
+    }
+
+    .color-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+      text-align: left;
+      padding: 0;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .color-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--ink-secondary);
+    }
+
+    .color-swatch-split {
+      height: 68px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .swatch-half {
+      display: flex;
+      align-items: flex-end;
+      padding: 6px 9px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+
+    .color-meta {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .color-token {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .color-usage {
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .color-values {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Typography Section */
+    .type-tester {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .ds-input, .ds-select {
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      background: var(--glass-fill);
+      color: var(--ink-primary);
+      padding: 0 14px;
+      font-size: 14px;
+    }
+
+    .ds-select option {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+    }
+
+    .type-live-stage {
+      background: var(--bg-elevated);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 20px;
+      min-height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .type-row {
+      display: grid;
+      grid-template-columns: 170px 150px 1fr;
+      gap: 14px 20px;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .type-row:last-child { border-bottom: none; }
+
+    .type-name { font-size: 13.5px; font-weight: 700; }
+    .type-usage { font-size: 12px; color: var(--ink-secondary); margin-top: 2px; }
+    .type-specs { font-family: var(--font-mono); font-size: 12px; color: var(--ink-secondary); line-height: 1.5; }
+
+    /* Spacing & Radius */
+    .spacing-row {
+      display: grid;
+      grid-template-columns: 90px 1fr 180px;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 0;
+    }
+
+    .spacing-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--cta-bg);
+    }
+
+    .radius-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+    }
+
+    .radius-box {
+      background: var(--glass-fill);
+      border: 1px solid var(--hairline);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .radius-preview {
+      width: 56px;
+      height: 56px;
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--ink-secondary);
+    }
+
+    /* Glass & Dissolve Showcase */
+    .dissolve-demo {
+      position: relative;
+      height: 220px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      background-color: #161B28;
+      background-image:
+        linear-gradient(180deg, rgba(10, 11, 14, 0.28) 0%, rgba(10, 11, 14, 0.1) 38%, rgba(10, 11, 14, 0.78) 78%, var(--bg-canvas) 100%),
+        url('https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=900&q=85');
+      background-size: cover;
+      background-position: center;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .glass-sample-pill {
+      align-self: flex-start;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--glass-fill);
+      border: 1px solid var(--hairline);
+      backdrop-filter: blur(12px);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    /* Icons Section */
+    .icon-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    .icon-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      color: inherit;
+      text-align: left;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .icon-card:hover {
+      border-color: var(--ink-secondary);
+      transform: translateY(-1px);
+    }
+
+    .icon-preview-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--glass-fill);
+      border: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-primary);
+    }
+
+    .icon-label { font-size: 13px; font-weight: 700; }
+    .icon-platform-name { font-family: var(--font-mono); font-size: 11px; color: var(--ink-secondary); word-break: break-all; }
+
+    /* Playground Components */
+    .pg-btn-ivory {
+      height: 50px;
+      padding: 0 24px;
+      border-radius: 999px;
+      border: none;
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pg-btn-ivory:disabled { opacity: 0.42; cursor: not-allowed; }
+
+    .pg-btn-glass {
+      height: 46px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--glass-fill);
+      color: var(--ink-primary);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pg-btn-glass:disabled { opacity: 0.42; cursor: not-allowed; }
+
+    .pg-input {
+      width: 100%;
+      height: 50px;
+      border-radius: 14px;
+      border: 1px solid var(--hairline);
+      background: var(--glass-fill);
+      padding: 0 16px;
+      font-size: 15px;
+      color: var(--ink-primary);
+    }
+
+    .pg-input:focus {
+      outline: none;
+      border-color: var(--ink-primary);
+    }
+
+    .strength-bars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .strength-seg {
+      height: 3px;
+      border-radius: 999px;
+      background: var(--hairline);
+    }
+
+    .strength-seg.active { background: var(--ink-primary); }
+    .strength-seg.complete { background: var(--success); }
+
+    .rule-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    .rule-item.met { color: var(--success); font-weight: 600; }
+
+    /* Live Screen Previews (All 4 Screens) */
+    .preview-phones {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      justify-items: center;
+      gap: 24px 18px;
+    }
+
+    .preview-phones.interactive {
+      display: flex;
+      justify-content: center;
+    }
+
+    .preview-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .preview-phones.interactive .preview-slot { display: none; }
+    .preview-phones.interactive .preview-slot.is-active { display: flex; }
+
+    .preview-slot-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: var(--bg-surface);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+    }
+
+    .preview-phones.interactive .preview-slot-label { display: none; }
+
+    .preview-flow-bar {
+      display: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .preview-flow-bar.show { display: flex; }
+
+    .mini-device {
+      width: 316px;
+      height: 648px;
+      border-radius: 40px;
+      border: 8px solid #262933;
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+    }
+
+    .preview-phones.interactive .mini-device {
+      width: 356px;
+      height: 730px;
+    }
+
+    .device-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    .device-body::-webkit-scrollbar { display: none; }
+
+    .pv-auth-shell {
+      padding: 10px 22px 28px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .pv-back-btn {
+      width: 32px;
+      height: 32px;
+      margin-left: -6px;
+      border: none;
+      background: transparent;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 999px;
+    }
+
+    .pv-back-btn:hover { background: var(--glass-fill); }
+
+    .pv-input {
+      width: 100%;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      background: var(--glass-fill);
+      padding: 0 13px;
+      font-size: 13.5px;
+      color: var(--ink-primary);
+    }
+
+    .pv-input:focus {
+      outline: none;
+      border-color: var(--ink-primary);
+    }
+
+    .pv-input.has-eye { padding-right: 40px; }
+
+    .pv-eye-btn {
+      position: absolute;
+      right: 8px;
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .pv-cta {
+      width: 100%;
+      height: 46px;
+      border-radius: 999px;
+      border: none;
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pv-feedback {
+      font-size: 12px;
+      line-height: 1.4;
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .pv-feedback.show { display: block; }
+    .pv-feedback.error { background: rgba(251, 113, 133, 0.14); color: var(--danger); }
+    .pv-feedback.info { background: var(--glass-fill); color: var(--ink-primary); }
+
+    .pv-kyoto-card {
+      position: relative;
+      height: 210px;
+      border-radius: 20px;
+      overflow: hidden;
+      background-color: #161B28;
+      background-image:
+        linear-gradient(180deg, rgba(10, 11, 14, 0.14) 20%, rgba(10, 11, 14, 0.88) 100%),
+        url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=85');
+      background-size: cover;
+      background-position: center;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #F7F5F0;
+      margin-top: auto;
+      cursor: pointer;
+      border: 1px solid var(--hairline);
+      text-align: left;
+    }
+
+    .device-status {
+      height: 40px;
+      padding: 12px 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 600;
+      position: relative;
+      z-index: 5;
+    }
+
+    .device-cutout-ios {
+      position: absolute;
+      left: 50%;
+      top: 9px;
+      transform: translateX(-50%);
+      width: 90px;
+      height: 22px;
+      border-radius: 999px;
+      background: #000000;
+    }
+
+    .device-cutout-android {
+      position: absolute;
+      left: 50%;
+      top: 12px;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: #000000;
+    }
+
+    html[data-platform="ios"] .device-cutout-android { display: none; }
+    html[data-platform="android"] .device-cutout-ios { display: none; }
+    html[data-platform="web"] .device-cutout-ios,
+    html[data-platform="web"] .device-cutout-android { display: none; }
+
+    .device-home-bar {
+      position: absolute;
+      bottom: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 108px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--ink-muted);
+      opacity: 0.45;
+    }
+
+    /* Code Export */
+    .code-box {
+      background: #0D0F14;
+      color: #E5E7EB;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .code-head {
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .code-pre {
+      margin: 0;
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.6;
+      overflow-x: auto;
+      max-height: 400px;
+    }
+
+    /* Toast */
+    .copy-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 100;
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .copy-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 920px) {
+      .layout-wrap {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .sidebar-label { display: none; }
+      .type-row { grid-template-columns: 1fr; }
+      .type-tester { grid-template-columns: 1fr; }
+      .spacing-row { grid-template-columns: 70px 1fr 110px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-left">
+        <a class="nav-pill-link" href="index.html">總覽</a>
+        <a class="nav-pill-link" href="direction-3-dusk-cinema.html">原型畫面</a>
+        <div class="sys-brand">
+          <span class="sys-brand-title">Triply — Dusk Cinema Design System</span>
+          <span class="sys-brand-sub">深淺雙主題 · iOS &amp; Android 規格 · 字體與圖示規範</span>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <div class="seg-group" role="group" aria-label="切換深淺主題">
+          <button type="button" class="seg-btn active" data-set-theme="dark">深色 (Dusk Cinema)</button>
+          <button type="button" class="seg-btn" data-set-theme="light">淺色 (Morning Mist)</button>
+        </div>
+        <div class="seg-group" role="group" aria-label="切換目標平台">
+          <button type="button" class="seg-btn active" data-set-platform="ios">iOS (SwiftUI)</button>
+          <button type="button" class="seg-btn" data-set-platform="android">Android (Compose)</button>
+          <button type="button" class="seg-btn" data-set-platform="web">Web (CSS)</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout-wrap">
+    <aside class="sidebar" aria-label="設計系統目錄">
+      <div class="sidebar-label">系統章節</div>
+      <a class="side-link" href="#overview">1. 總覽與平台規範</a>
+      <a class="side-link" href="#colors">2. 色彩系統 (深／淺)</a>
+      <a class="side-link" href="#typography">3. 字體與字級表</a>
+      <a class="side-link" href="#spacing">4. 間距、圓角與材質</a>
+      <a class="side-link" href="#icons">5. 圖示系統 (Icon)</a>
+      <a class="side-link" href="#components">6. 互動元件庫</a>
+      <a class="side-link" href="#screen-previews">7. 全畫面實機預覽</a>
+      <a class="side-link" href="#code-export">8. 程式碼匯出</a>
+    </aside>
+
+    <main class="content-col">
+      <!-- 1. Overview & Platform -->
+      <section class="ds-section" id="overview">
+        <div class="sec-head">
+          <div>
+            <h1 class="sec-title">1. 總覽與 iOS / Android 平台規範</h1>
+            <p class="sec-desc">以 Dusk Cinema（暮色電影感）為核心語言，提供深色預設與淺色對應主題，並完整定義雙平台實作基準。</p>
+          </div>
+          <span class="badge" id="activePlatformBadge">目前檢視：iOS (pt / SF Symbols)</span>
+        </div>
+
+        <div class="card spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>規範項目</th>
+                <th>iOS (SwiftUI / UIKit)</th>
+                <th>Android (Jetpack Compose / M3)</th>
+                <th>設計原則說明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>基準網格</strong></td>
+                <td class="mono">4pt grid</td>
+                <td class="mono">4dp grid</td>
+                <td>所有內距、元件間距與卡片留白皆為 4 的倍數</td>
+              </tr>
+              <tr>
+                <td><strong>畫面左右邊距</strong></td>
+                <td class="mono">28pt (表單) / 24pt (主頁)</td>
+                <td class="mono">28dp (表單) / 24dp (主頁)</td>
+                <td>保留高呼吸感，維持單行文字不超過 35 個中文字</td>
+              </tr>
+              <tr>
+                <td><strong>最小點擊熱區</strong></td>
+                <td class="mono">44 × 44pt</td>
+                <td class="mono">48 × 48dp</td>
+                <td>返回箭頭與密碼眼睛按鈕外框視覺 34–36，熱區補足至標準值</td>
+              </tr>
+              <tr>
+                <td><strong>主按鈕高度</strong></td>
+                <td class="mono">52pt (Capsule)</td>
+                <td class="mono">52dp (CircleShape)</td>
+                <td>Intro 與登入／註冊主要 CTA 統一使用全寬膠囊形狀</td>
+              </tr>
+              <tr>
+                <td><strong>系統安全區</strong></td>
+                <td class="mono">Dynamic Island + 34pt Home Bar</td>
+                <td class="mono">Status Bar 24dp + Gesture 16-24dp</td>
+                <td>全幅攝影圖延伸至頂部狀態列後方，底部按鈕避開手勢條</td>
+              </tr>
+              <tr>
+                <td><strong>點擊回饋</strong></td>
+                <td>Opacity 0.85 + 輕微縮放 0.98</td>
+                <td>Ripple (alpha 0.12) + 輕微縮放</td>
+                <td>不使用強烈霓虹外發光，保持克制安靜的手感</td>
+              </tr>
+              <tr>
+                <td><strong>認證驗證對齊</strong></td>
+                <td class="mono" colspan="2">POST /auth/login · POST /auth/register (email, password ≥9 碼含大小寫與數字, confirmPassword)</td>
+                <td>註冊成功直接取得 TokenPair 進入主頁</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. Colors -->
+      <section class="ds-section" id="colors">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">2. 色彩系統（深色與淺色雙主題）</h2>
+            <p class="sec-desc">點擊任一張色卡即可複製目前主題對應的色碼。上方切換列可即時預覽全站深淺切換效果。</p>
+          </div>
+          <span class="badge">點擊色卡複製色碼</span>
+        </div>
+
+        <div class="color-group-title">背景與表面 (Surface &amp; Canvas)</div>
+        <div class="grid-3" id="colorGridSurface"></div>
+
+        <div class="color-group-title">文字與品牌強調 (Ink &amp; CTA)</div>
+        <div class="grid-3" id="colorGridInk"></div>
+
+        <div class="color-group-title">毛玻璃、邊線與狀態色 (Glass, Hairline &amp; Semantic)</div>
+        <div class="grid-3" id="colorGridSemantic"></div>
+      </section>
+
+      <!-- 3. Typography -->
+      <section class="ds-section" id="typography">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">3. 字體與字級系統</h2>
+            <p class="sec-desc">英文與數字採用 Plus Jakarta Sans，繁體中文採用 Noto Sans TC；原生平台分別對應 SF Pro + PingFang TC（iOS）與 Roboto + Noto Sans CJK TC（Android）。</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="type-tester">
+            <input type="text" class="ds-input" id="typeTestInput" value="少一點查資料，多一點出發 — Triply 2026" aria-label="即時字體測試文字">
+            <select class="ds-select" id="typeTestScale" aria-label="選擇測試字級">
+              <option value="0">Display / Hero (31)</option>
+              <option value="1">Headline / Screen (27)</option>
+              <option value="2">Title / Home (25)</option>
+              <option value="3">Card Title (22)</option>
+              <option value="4">Wordmark / Nav (19)</option>
+              <option value="5">Body / Input &amp; CTA (15)</option>
+              <option value="6">Body / Secondary (14.5)</option>
+              <option value="7">Label / Field (13)</option>
+              <option value="8">Caption / Micro (12)</option>
+            </select>
+          </div>
+          <div class="type-live-stage">
+            <div id="typeLivePreview" style="font-size:31px;font-weight:700;line-height:1.24;letter-spacing:-0.02em;">少一點查資料，多一點出發 — Triply 2026</div>
+            <span class="mono" id="typeLiveMeta" style="color:var(--ink-secondary);">31pt · Weight 700 · LH 1.24</span>
+          </div>
+        </div>
+
+        <div class="card" id="typeScaleList"></div>
+      </section>
+
+      <!-- 4. Spacing, Radius & Glass -->
+      <section class="ds-section" id="spacing">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">4. 間距、圓角與暮色漸層材質</h2>
+            <p class="sec-desc">統一 4 倍數空間節奏，以及 Dusk Cinema 招牌的圖片溶底漸層與微透毛玻璃材質。</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin:0 0 12px;font-size:16px;">間距尺規 (Spacing Scale)</h3>
+            <div id="spacingList"></div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 12px;font-size:16px;">圖片溶底漸層與毛玻璃 (Photo Dissolve &amp; Glass)</h3>
+            <div class="dissolve-demo">
+              <span class="glass-sample-pill">AI 智慧排程與自由手排</span>
+              <div>
+                <div style="font-size:18px;font-weight:700;margin-bottom:4px;">無縫溶入畫布底色</div>
+                <div class="mono" style="font-size:11px;color:var(--ink-secondary);">0% rgba(10,11,14,0.28) → 78% rgba(10,11,14,0.78) → 100% Canvas</div>
+              </div>
+            </div>
+            <div style="margin-top:14px;font-size:12.5px;color:var(--ink-secondary);line-height:1.6;">
+              <div><strong>iOS：</strong><span class="mono">.background(.ultraThinMaterial)</span> 搭配 1pt <span class="mono">hairline</span> 邊框</div>
+              <div><strong>Android：</strong><span class="mono">Surface(color = glassFill, border = BorderStroke(1.dp, hairline))</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 14px;font-size:16px;">圓角規範 (Corner Radius)</h3>
+          <div class="radius-grid" id="radiusGrid"></div>
+        </div>
+      </section>
+
+      <!-- 5. Iconography -->
+      <section class="ds-section" id="icons">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">5. 圖示系統 (SVG · SF Symbols · Material Symbols)</h2>
+            <p class="sec-desc">全 App 採用 1.75px 圓角線條圖示。點擊任一圖示可依目前選擇的平台複製對應名稱或 SVG 原始碼。</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="icon-toolbar">
+            <input type="search" class="ds-input" id="iconSearch" placeholder="搜尋圖示名稱或用途（例如：eye、ai、plane）" style="min-width:260px;flex:1;" aria-label="搜尋圖示">
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <select class="ds-select" id="iconSizeSelect" aria-label="圖示尺寸">
+                <option value="18">尺寸 18</option>
+                <option value="20" selected>尺寸 20</option>
+                <option value="24">尺寸 24</option>
+              </select>
+              <select class="ds-select" id="iconStrokeSelect" aria-label="線條粗細">
+                <option value="1.5">線寬 1.5</option>
+                <option value="1.75" selected>線寬 1.75</option>
+                <option value="2">線寬 2.0</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="icon-grid" id="iconGrid"></div>
+      </section>
+
+      <!-- 6. Interactive Components -->
+      <section class="ds-section" id="components">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">6. 互動元件庫 (Interactive Playground)</h2>
+            <p class="sec-desc">可直接操作與測試元件狀態、密碼強度檢核與深淺主題反應。</p>
+          </div>
+          <div class="seg-group" role="group" aria-label="按鈕狀態">
+            <button type="button" class="seg-btn active" data-btn-state="default">Default</button>
+            <button type="button" class="seg-btn" data-btn-state="loading">Loading</button>
+            <button type="button" class="seg-btn" data-btn-state="disabled">Disabled</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+            <h3 style="margin:0;font-size:16px;">按鈕層級 (Buttons)</h3>
+            <button type="button" class="pg-btn-ivory" id="pgPrimaryBtn">開始使用</button>
+            <button type="button" class="pg-btn-glass" id="pgSecondaryBtn">手動建立行程</button>
+            <div>
+              <button type="button" id="pgTextBtn" style="border:none;background:transparent;color:var(--ink-secondary);font-size:13.5px;font-weight:600;cursor:pointer;padding:4px 0;">忘記密碼？</button>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+            <h3 style="margin:0;font-size:16px;">密碼欄位與即時檢核 (Spec Validation)</h3>
+            <div style="position:relative;display:flex;align-items:center;">
+              <input type="password" class="pg-input" id="pgPwInput" placeholder="輸入測試密碼（如 Triply2026）" style="padding-right:46px;">
+              <button type="button" id="pgEyeBtn" style="position:absolute;right:10px;border:none;background:transparent;color:var(--ink-secondary);cursor:pointer;width:32px;height:32px;display:flex;align-items:center;justify-content:center;" aria-label="切換密碼顯示">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div>
+              <div class="strength-bars">
+                <span class="strength-seg" data-pg-seg="0"></span>
+                <span class="strength-seg" data-pg-seg="1"></span>
+                <span class="strength-seg" data-pg-seg="2"></span>
+                <span class="strength-seg" data-pg-seg="3"></span>
+              </div>
+              <div class="rule-inline">
+                <span class="rule-item" data-pg-rule="length">9+ 字元</span>
+                <span class="rule-item" data-pg-rule="upper">大寫</span>
+                <span class="rule-item" data-pg-rule="lower">小寫</span>
+                <span class="rule-item" data-pg-rule="digit">數字</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Full 4-Screen Live Preview -->
+      <section class="ds-section" id="screen-previews">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">7. 全畫面實機預覽（4 個核心畫面）</h2>
+            <p class="sec-desc">完整呈現 Intro、登入、註冊與主頁在目前主題（深／淺）與平台（iOS／Android）下的實際長相，並可切換為單機流程實際點擊操作。</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <button type="button" class="pg-btn-glass" id="pvFillDemoBtn" style="height:36px;padding:0 14px;font-size:12.5px;">填入測試資料</button>
+            <div class="seg-group" role="group" aria-label="預覽排列模式">
+              <button type="button" class="seg-btn active" data-pv-mode="all">全畫面並列 (4 頁)</button>
+              <button type="button" class="seg-btn" data-pv-mode="interactive">單機互動流程</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-flow-bar" id="pvFlowBar">
+          <button type="button" class="seg-btn active" data-pv-step="intro" style="border:1px solid var(--hairline);">1. Intro 歡迎頁</button>
+          <button type="button" class="seg-btn" data-pv-step="login" style="border:1px solid var(--hairline);">2. 登入頁</button>
+          <button type="button" class="seg-btn" data-pv-step="signup" style="border:1px solid var(--hairline);">3. 註冊頁</button>
+          <button type="button" class="seg-btn" data-pv-step="home" style="border:1px solid var(--hairline);">4. 主頁預覽</button>
+        </div>
+
+        <div class="preview-phones" id="previewPhonesGrid">
+          <!-- Screen 1: Intro -->
+          <div class="preview-slot is-active" data-preview-screen="intro">
+            <span class="preview-slot-label">1. Intro 歡迎頁</span>
+            <div class="mini-device">
+              <div class="device-status">
+                <span>21:40</span>
+                <div class="device-cutout-ios"></div>
+                <div class="device-cutout-android"></div>
+                <span>5G</span>
+              </div>
+              <div class="device-body" style="margin-top:-40px;padding:54px 22px 28px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg, rgba(10,11,14,0.28) 0%, rgba(10,11,14,0.06) 34%, var(--bg-canvas) 66%), url('https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=900&q=85') center top / 100% 66% no-repeat;">
+                <div style="font-size:16px;font-weight:700;color:#F7F5F0;">Triply</div>
+                <div style="display:flex;flex-direction:column;gap:12px;">
+                  <span class="glass-sample-pill" style="padding:4px 10px;font-size:11px;">AI 智慧排程與自由手排</span>
+                  <div style="font-size:24px;font-weight:700;line-height:1.24;letter-spacing:-0.02em;">少一點查資料，多一點出發</div>
+                  <div style="font-size:12.5px;color:var(--ink-secondary);line-height:1.5;">讓 AI 整理好複雜的交通與動線，你只需要留心真正想去的地方。</div>
+                  <button type="button" class="pv-cta" data-pv-go="signup" style="margin-top:4px;">開始使用</button>
+                  <div style="text-align:center;font-size:12px;color:var(--ink-secondary);">
+                    已有帳號？ <button type="button" data-pv-go="login" style="border:none;background:transparent;padding:0;color:var(--ink-primary);font-weight:600;cursor:pointer;">登入</button>
+                  </div>
+                </div>
+              </div>
+              <div class="device-home-bar"></div>
+            </div>
+          </div>
+
+          <!-- Screen 2: Login -->
+          <div class="preview-slot" data-preview-screen="login">
+            <span class="preview-slot-label">2. 登入頁</span>
+            <div class="mini-device">
+              <div class="device-status">
+                <span>21:40</span>
+                <div class="device-cutout-ios"></div>
+                <div class="device-cutout-android"></div>
+                <span>5G</span>
+              </div>
+              <div class="device-body">
+                <div class="pv-auth-shell">
+                  <button type="button" class="pv-back-btn" data-pv-go="intro" aria-label="返回歡迎頁">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                  </button>
+                  <div style="margin:20px 0 22px;">
+                    <div style="font-size:23px;font-weight:700;margin-bottom:4px;">歡迎回來</div>
+                    <div style="font-size:13px;color:var(--ink-secondary);">登入你的 Triply 帳號</div>
+                  </div>
+                  <form id="pvLoginForm" novalidate style="display:flex;flex-direction:column;gap:14px;">
+                    <div>
+                      <label style="display:block;font-size:12px;font-weight:500;color:var(--ink-secondary);margin-bottom:5px;" for="pvLoginEmail">電子郵件</label>
+                      <input class="pv-input" id="pvLoginEmail" type="email" placeholder="name@example.com">
+                    </div>
+                    <div>
+                      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+                        <label style="font-size:12px;font-weight:500;color:var(--ink-secondary);" for="pvLoginPw">密碼</label>
+                        <button type="button" id="pvForgotBtn" style="border:none;background:transparent;padding:0;font-size:11.5px;color:var(--ink-secondary);cursor:pointer;">忘記密碼？</button>
+                      </div>
+                      <div style="position:relative;display:flex;align-items:center;">
+                        <input class="pv-input has-eye" id="pvLoginPw" type="password" placeholder="輸入密碼">
+                        <button type="button" class="pv-eye-btn" data-pv-eye="pvLoginPw" aria-label="切換密碼顯示">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="pv-feedback" id="pvLoginMsg"></div>
+                    <button type="submit" class="pv-cta" style="margin-top:4px;">登入</button>
+                  </form>
+                  <div style="margin-top:auto;padding-top:14px;text-align:center;font-size:12px;color:var(--ink-secondary);">
+                    還沒有帳號？ <button type="button" data-pv-go="signup" style="border:none;background:transparent;padding:0;color:var(--ink-primary);font-weight:600;cursor:pointer;">建立帳號</button>
+                  </div>
+                </div>
+              </div>
+              <div class="device-home-bar"></div>
+            </div>
+          </div>
+
+          <!-- Screen 3: Sign Up -->
+          <div class="preview-slot" data-preview-screen="signup">
+            <span class="preview-slot-label">3. 註冊頁</span>
+            <div class="mini-device">
+              <div class="device-status">
+                <span>21:40</span>
+                <div class="device-cutout-ios"></div>
+                <div class="device-cutout-android"></div>
+                <span>5G</span>
+              </div>
+              <div class="device-body">
+                <div class="pv-auth-shell">
+                  <button type="button" class="pv-back-btn" data-pv-go="intro" aria-label="返回歡迎頁">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                  </button>
+                  <div style="margin:14px 0 18px;">
+                    <div style="font-size:23px;font-weight:700;margin-bottom:4px;">建立帳號</div>
+                    <div style="font-size:13px;color:var(--ink-secondary);">完成後直接進入主頁規劃旅程</div>
+                  </div>
+                  <form id="pvSignupForm" novalidate style="display:flex;flex-direction:column;gap:12px;">
+                    <div>
+                      <label style="display:block;font-size:12px;font-weight:500;color:var(--ink-secondary);margin-bottom:5px;" for="pvSignEmail">電子郵件</label>
+                      <input class="pv-input" id="pvSignEmail" type="email" placeholder="name@example.com">
+                    </div>
+                    <div>
+                      <label style="display:block;font-size:12px;font-weight:500;color:var(--ink-secondary);margin-bottom:5px;" for="pvSignPw">密碼</label>
+                      <div style="position:relative;display:flex;align-items:center;">
+                        <input class="pv-input has-eye" id="pvSignPw" type="password" placeholder="設定密碼">
+                        <button type="button" class="pv-eye-btn" data-pv-eye="pvSignPw" aria-label="切換密碼顯示">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                      </div>
+                      <div class="strength-bars">
+                        <span class="strength-seg" data-pv-seg="0"></span>
+                        <span class="strength-seg" data-pv-seg="1"></span>
+                        <span class="strength-seg" data-pv-seg="2"></span>
+                        <span class="strength-seg" data-pv-seg="3"></span>
+                      </div>
+                      <div class="rule-inline" style="font-size:10.5px;gap:8px;">
+                        <span class="rule-item" data-pv-rule="length">9+ 字元</span>
+                        <span class="rule-item" data-pv-rule="upper">大寫</span>
+                        <span class="rule-item" data-pv-rule="lower">小寫</span>
+                        <span class="rule-item" data-pv-rule="digit">數字</span>
+                      </div>
+                    </div>
+                    <div>
+                      <label style="display:block;font-size:12px;font-weight:500;color:var(--ink-secondary);margin-bottom:5px;" for="pvSignConfirm">確認密碼</label>
+                      <div style="position:relative;display:flex;align-items:center;">
+                        <input class="pv-input has-eye" id="pvSignConfirm" type="password" placeholder="再次輸入密碼">
+                        <button type="button" class="pv-eye-btn" data-pv-eye="pvSignConfirm" aria-label="切換確認密碼顯示">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                      </div>
+                      <div id="pvMatchStatus" style="font-size:11px;min-height:14px;margin-top:4px;"></div>
+                    </div>
+                    <div class="pv-feedback" id="pvSignupMsg"></div>
+                    <button type="submit" class="pv-cta">建立帳號</button>
+                  </form>
+                  <div style="margin-top:auto;padding-top:12px;text-align:center;font-size:12px;color:var(--ink-secondary);">
+                    已有帳號？ <button type="button" data-pv-go="login" style="border:none;background:transparent;padding:0;color:var(--ink-primary);font-weight:600;cursor:pointer;">登入</button>
+                  </div>
+                </div>
+              </div>
+              <div class="device-home-bar"></div>
+            </div>
+          </div>
+
+          <!-- Screen 4: Home -->
+          <div class="preview-slot" data-preview-screen="home">
+            <span class="preview-slot-label">4. 主頁預覽</span>
+            <div class="mini-device">
+              <div class="device-status">
+                <span>21:40</span>
+                <div class="device-cutout-ios"></div>
+                <div class="device-cutout-android"></div>
+                <span>5G</span>
+              </div>
+              <div class="device-body">
+                <div class="pv-auth-shell" style="gap:12px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;">
+                    <span id="pvHomeEmail" style="font-size:12px;color:var(--ink-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px;">traveler@triply.app</span>
+                    <button type="button" id="pvLogoutBtn" style="border:none;background:transparent;color:var(--ink-primary);font-size:12.5px;font-weight:600;cursor:pointer;">登出</button>
+                  </div>
+                  <div style="font-size:21px;font-weight:700;line-height:1.25;">準備好下一段旅程了嗎？</div>
+                  <button type="button" data-pv-home-act="已啟動 AI 行程輸入" style="width:100%;height:46px;border-radius:999px;border:1px solid var(--hairline);background:var(--glass-fill);padding:0 15px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-secondary);cursor:pointer;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8L12 3z"/></svg>
+                    <span>告訴 AI 你想去哪...</span>
+                  </button>
+                  <button type="button" data-pv-home-act="已建立空白手排行程" style="width:100%;height:42px;border-radius:999px;border:1px solid var(--hairline);background:transparent;color:var(--ink-primary);font-size:13px;font-weight:600;cursor:pointer;">手動建立行程</button>
+                  <div class="pv-feedback info" id="pvHomeToast" style="margin-top:0;"></div>
+                  <button type="button" class="pv-kyoto-card" data-pv-home-act="已開啟京都 4 天行程">
+                    <span style="align-self:flex-start;background:rgba(10,11,14,0.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.16);padding:4px 10px;border-radius:999px;font-size:11px;">AI 初稿</span>
+                    <div>
+                      <div style="font-size:19px;font-weight:700;margin-bottom:2px;">京都 4 天</div>
+                      <div style="font-size:12px;color:rgba(247,245,240,0.82);">10 月 14 日出發，含 12 個景點</div>
+                    </div>
+                  </button>
+                </div>
+              </div>
+              <div class="device-home-bar"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Code Export -->
+      <section class="ds-section" id="code-export">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">8. 程式碼匯出 (SwiftUI / Jetpack Compose / CSS)</h2>
+            <p class="sec-desc">可直接複製到 iOS、Android 或前端專案使用的完整主題 Token 檔案。</p>
+          </div>
+        </div>
+
+        <div class="code-box">
+          <div class="code-head">
+            <div class="seg-group" role="group" aria-label="程式碼匯出格式">
+              <button type="button" class="seg-btn active" data-code-tab="ios">iOS SwiftUI (TriplyTheme.swift)</button>
+              <button type="button" class="seg-btn" data-code-tab="android">Android Compose (TriplyTheme.kt)</button>
+              <button type="button" class="seg-btn" data-code-tab="web">Web CSS (triply-tokens.css)</button>
+            </div>
+            <button type="button" class="pg-btn-glass" id="copyCodeBtn" style="height:34px;padding:0 14px;font-size:12px;color:#F7F5F0;border-color:rgba(255,255,255,0.2);">複製程式碼</button>
+          </div>
+          <pre class="code-pre"><code id="codeOutput"></code></pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="copy-toast" id="copyToast" role="status"></div>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const copyToast = document.getElementById('copyToast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        copyToast.textContent = msg;
+        copyToast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => copyToast.classList.remove('show'), 1800);
+      }
+
+      function copyText(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        showToast('已複製：' + (label || text));
+      }
+
+      // Color definitions
+      const colors = {
+        surface: [
+          { token: '--bg-canvas', usage: 'App 畫布底色', dark: '#0A0B0E', light: '#F7F6F3' },
+          { token: '--bg-surface', usage: '卡片與獨立區塊表面', dark: '#14161B', light: '#FFFFFF' },
+          { token: '--bg-elevated', usage: '次層浮起容器', dark: '#1C1F26', light: '#EFECE6' }
+        ],
+        ink: [
+          { token: '--ink-primary', usage: '主標題與主要內文 (WCAG AAA)', dark: '#F7F5F0', light: '#0A0B0E' },
+          { token: '--ink-secondary', usage: '副標題、欄位標籤與說明', dark: '#9CA3AF', light: '#52555E' },
+          { token: '--ink-muted', usage: 'Placeholder 與提示文字', dark: '#6B7280', light: '#7C808B' },
+          { token: '--cta-bg', usage: '主膠囊按鈕背景', dark: '#F7F5F0', light: '#0A0B0E' },
+          { token: '--cta-ink', usage: '主膠囊按鈕文字', dark: '#0A0B0E', light: '#F7F5F0' }
+        ],
+        semantic: [
+          { token: '--glass-fill', usage: '毛玻璃輸入框與膠囊填色', dark: 'rgba(255,255,255,0.06)', light: 'rgba(10,11,14,0.04)' },
+          { token: '--hairline', usage: '1px / 1dp 細緻分隔線與邊框', dark: 'rgba(255,255,255,0.12)', light: 'rgba(10,11,14,0.10)' },
+          { token: '--success', usage: '密碼規則通過與成功狀態', dark: '#34D399', light: '#15803D' },
+          { token: '--danger', usage: '驗證錯誤與警告文字', dark: '#FB7185', light: '#E11D48' },
+          { token: '--warning', usage: '提醒狀態', dark: '#FBBF24', light: '#B45309' },
+          { token: '--info', usage: '重設密碼與資訊提示', dark: '#60A5FA', light: '#2563EB' }
+        ]
+      };
+
+      function contrastText(hex) {
+        if (hex.startsWith('rgba')) return '#9CA3AF';
+        const c = hex.replace('#', '');
+        const r = parseInt(c.substr(0, 2), 16);
+        const g = parseInt(c.substr(2, 2), 16);
+        const b = parseInt(c.substr(4, 2), 16);
+        const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+        return lum > 0.55 ? '#0A0B0E' : '#F7F5F0';
+      }
+
+      function renderColorGroup(containerId, list) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = list.map((c) => `
+          <button type="button" class="color-card" data-dark="${c.dark}" data-light="${c.light}" data-token="${c.token}">
+            <div class="color-swatch-split">
+              <div class="swatch-half" style="background:${c.dark};color:${contrastText(c.dark)};">Dark</div>
+              <div class="swatch-half" style="background:${c.light};color:${contrastText(c.light)};">Light</div>
+            </div>
+            <div class="color-meta">
+              <div class="color-token">${c.token}</div>
+              <div class="color-usage">${c.usage}</div>
+              <div class="color-values"><span>D: ${c.dark}</span><span>L: ${c.light}</span></div>
+            </div>
+          </button>
+        `).join('');
+
+        container.querySelectorAll('.color-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            const theme = htmlEl.dataset.theme || 'dark';
+            const val = theme === 'dark' ? card.dataset.dark : card.dataset.light;
+            copyText(val, `${card.dataset.token} (${val})`);
+          });
+        });
+      }
+
+      renderColorGroup('colorGridSurface', colors.surface);
+      renderColorGroup('colorGridInk', colors.ink);
+      renderColorGroup('colorGridSemantic', colors.semantic);
+
+      // Typography Scale
+      const typeScale = [
+        { name: 'Display / Hero', usage: 'Intro 歡迎頁主標題', size: 31, weight: 700, lh: 1.24, ls: '-0.02em', sample: '少一點查資料，多一點出發' },
+        { name: 'Headline / Screen', usage: '登入頁與註冊頁標題', size: 27, weight: 700, lh: 1.26, ls: '-0.02em', sample: '歡迎回來 / 建立帳號' },
+        { name: 'Title / Home', usage: '登入後主頁問候標題', size: 25, weight: 700, lh: 1.28, ls: '-0.02em', sample: '準備好下一段旅程了嗎？' },
+        { name: 'Card Title', usage: '行程預覽卡片標題', size: 22, weight: 700, lh: 1.30, ls: '-0.015em', sample: '京都 4 天' },
+        { name: 'Wordmark / Nav', usage: 'Triply 品牌字標', size: 19, weight: 700, lh: 1.20, ls: '0.01em', sample: 'Triply' },
+        { name: 'Body / Input & CTA', usage: '輸入框文字與主膠囊按鈕', size: 15, weight: 600, lh: 1.50, ls: '0', sample: '開始使用 · name@example.com' },
+        { name: 'Body / Secondary', usage: '頁面副標題與說明內文', size: 14.5, weight: 400, lh: 1.60, ls: '0', sample: '讓 AI 整理好複雜的交通與動線。' },
+        { name: 'Label / Field', usage: '表單欄位標籤與文字連結', size: 13, weight: 500, lh: 1.40, ls: '0', sample: '電子郵件 · 忘記密碼？' },
+        { name: 'Caption / Micro', usage: '膠囊標籤與密碼強度規則', size: 12, weight: 500, lh: 1.35, ls: '0.01em', sample: '9+ 字元 · 大寫 · 小寫 · 數字' }
+      ];
+
+      function unitLabel() {
+        const p = htmlEl.dataset.platform || 'ios';
+        if (p === 'ios') return 'pt';
+        if (p === 'android') return 'sp';
+        return 'px';
+      }
+
+      function spaceUnitLabel() {
+        const p = htmlEl.dataset.platform || 'ios';
+        if (p === 'ios') return 'pt';
+        if (p === 'android') return 'dp';
+        return 'px';
+      }
+
+      function renderTypeScale() {
+        const u = unitLabel();
+        const container = document.getElementById('typeScaleList');
+        container.innerHTML = typeScale.map((t) => `
+          <div class="type-row">
+            <div>
+              <div class="type-name">${t.name}</div>
+              <div class="type-usage">${t.usage}</div>
+            </div>
+            <div class="type-specs">
+              Size: ${t.size}${u}<br>
+              Weight: ${t.weight} · LH: ${t.lh}<br>
+              LS: ${t.ls}
+            </div>
+            <div style="font-size:${t.size}px;font-weight:${t.weight};line-height:${t.lh};letter-spacing:${t.ls};">${t.sample}</div>
+          </div>
+        `).join('');
+      }
+
+      // Live Typography Tester
+      const typeTestInput = document.getElementById('typeTestInput');
+      const typeTestScale = document.getElementById('typeTestScale');
+      const typeLivePreview = document.getElementById('typeLivePreview');
+      const typeLiveMeta = document.getElementById('typeLiveMeta');
+
+      function updateTypeTester() {
+        const t = typeScale[Number(typeTestScale.value) || 0];
+        typeLivePreview.textContent = typeTestInput.value || 'Triply';
+        typeLivePreview.style.fontSize = t.size + 'px';
+        typeLivePreview.style.fontWeight = t.weight;
+        typeLivePreview.style.lineHeight = t.lh;
+        typeLivePreview.style.letterSpacing = t.ls;
+        typeLiveMeta.textContent = `${t.size}${unitLabel()} · Weight ${t.weight} · LH ${t.lh}`;
+      }
+
+      typeTestInput.addEventListener('input', updateTypeTester);
+      typeTestScale.addEventListener('change', updateTypeTester);
+
+      // Spacing & Radius
+      const spacings = [
+        { val: 4, note: '元素微距' },
+        { val: 8, note: '標籤與輸入框距' },
+        { val: 12, note: '小元件間距' },
+        { val: 16, note: '欄位堆疊間距' },
+        { val: 20, note: '卡片內距' },
+        { val: 24, note: '主頁左右邊距' },
+        { val: 28, note: '登入註冊邊距' },
+        { val: 32, note: '區塊大留白' },
+        { val: 48, note: '頂部安全區保留' }
+      ];
+
+      function renderSpacingAndRadius() {
+        const u = spaceUnitLabel();
+        document.getElementById('spacingList').innerHTML = spacings.map((s) => `
+          <div class="spacing-row">
+            <span class="mono">${s.val}${u}</span>
+            <div class="spacing-bar" style="width:${Math.min(100, s.val * 2)}%;"></div>
+            <span style="font-size:12px;color:var(--ink-secondary);">${s.note}</span>
+          </div>
+        `).join('');
+
+        const radii = [
+          { val: '10', label: 'Small Chip' },
+          { val: '12', label: 'Toast / Alert' },
+          { val: '14', label: 'Glass Input' },
+          { val: '20', label: 'Section Card' },
+          { val: '24', label: 'Photo Trip Card' },
+          { val: '9999', label: 'Pill CTA' }
+        ];
+        document.getElementById('radiusGrid').innerHTML = radii.map((r) => `
+          <div class="radius-box">
+            <div class="radius-preview" style="border-radius:${r.val === '9999' ? '999px' : r.val + 'px'};"></div>
+            <div class="mono" style="font-weight:600;">${r.val === '9999' ? 'Full Pill' : r.val + u}</div>
+            <div style="font-size:12px;color:var(--ink-secondary);">${r.label}</div>
+          </div>
+        `).join('');
+      }
+
+      // Icon Library (16 icons)
+      const icons = [
+        { name: 'Back Chevron', svgName: 'chevron-left', sf: 'chevron.left', material: 'chevron_left', path: '<path d="m15 18-6-6 6-6"/>' },
+        { name: 'Eye (Show)', svgName: 'eye', sf: 'eye', material: 'visibility', path: '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>' },
+        { name: 'Eye Off (Hide)', svgName: 'eye-off', sf: 'eye.slash', material: 'visibility_off', path: '<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/>' },
+        { name: 'AI Sparkles', svgName: 'sparkles', sf: 'sparkles', material: 'auto_awesome', path: '<path d="M12 3l1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8L12 3z"/>' },
+        { name: 'Plus (New Trip)', svgName: 'plus', sf: 'plus', material: 'add', path: '<path d="M12 5v14"/><path d="M5 12h14"/>' },
+        { name: 'Compass', svgName: 'compass', sf: 'safari', material: 'explore', path: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>' },
+        { name: 'Map Pin', svgName: 'map-pin', sf: 'mappin.and.ellipse', material: 'location_on', path: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>' },
+        { name: 'Calendar', svgName: 'calendar', sf: 'calendar', material: 'calendar_today', path: '<rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>' },
+        { name: 'Clock', svgName: 'clock', sf: 'clock', material: 'schedule', path: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>' },
+        { name: 'Plane', svgName: 'plane', sf: 'airplane', material: 'flight', path: '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>' },
+        { name: 'Search', svgName: 'search', sf: 'magnifyingglass', material: 'search', path: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>' },
+        { name: 'Check', svgName: 'check', sf: 'checkmark', material: 'check', path: '<path d="M20 6 9 17l-5-5"/>' },
+        { name: 'Alert Circle', svgName: 'alert-circle', sf: 'exclamationmark.circle', material: 'error_outline', path: '<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>' },
+        { name: 'Logout', svgName: 'log-out', sf: 'rectangle.portrait.and.arrow.right', material: 'logout', path: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>' },
+        { name: 'Sun (Light)', svgName: 'sun', sf: 'sun.max', material: 'light_mode', path: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>' },
+        { name: 'Moon (Dark)', svgName: 'moon', sf: 'moon', material: 'dark_mode', path: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>' }
+      ];
+
+      const iconSearch = document.getElementById('iconSearch');
+      const iconSizeSelect = document.getElementById('iconSizeSelect');
+      const iconStrokeSelect = document.getElementById('iconStrokeSelect');
+      const iconGrid = document.getElementById('iconGrid');
+
+      function renderIcons() {
+        const q = iconSearch.value.trim().toLowerCase();
+        const size = iconSizeSelect.value;
+        const stroke = iconStrokeSelect.value;
+        const platform = htmlEl.dataset.platform || 'ios';
+
+        const filtered = icons.filter((ic) =>
+          ic.name.toLowerCase().includes(q) ||
+          ic.svgName.includes(q) ||
+          ic.sf.includes(q) ||
+          ic.material.includes(q)
+        );
+
+        iconGrid.innerHTML = filtered.map((ic) => {
+          const sym = platform === 'ios' ? `SF: ${ic.sf}` : platform === 'android' ? `MS: ${ic.material}` : `SVG: ${ic.svgName}`;
+          const svgStr = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round">${ic.path}</svg>`;
+          return `
+            <button type="button" class="icon-card" data-copy-svg='${svgStr}' data-sf="${ic.sf}" data-material="${ic.material}" data-svgname="${ic.svgName}">
+              <div class="icon-preview-box">${svgStr}</div>
+              <div>
+                <div class="icon-label">${ic.name}</div>
+                <div class="icon-platform-name">${sym}</div>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        iconGrid.querySelectorAll('.icon-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            const p = htmlEl.dataset.platform || 'ios';
+            if (p === 'ios') copyText(card.dataset.sf, `SF Symbol: ${card.dataset.sf}`);
+            else if (p === 'android') copyText(card.dataset.material, `Material Symbol: ${card.dataset.material}`);
+            else copyText(card.dataset.copySvg, `SVG: ${card.dataset.svgname}`);
+          });
+        });
+      }
+
+      iconSearch.addEventListener('input', renderIcons);
+      iconSizeSelect.addEventListener('change', renderIcons);
+      iconStrokeSelect.addEventListener('change', renderIcons);
+
+      // Playground Button States & Password Strength
+      const pgPrimaryBtn = document.getElementById('pgPrimaryBtn');
+      const pgSecondaryBtn = document.getElementById('pgSecondaryBtn');
+
+      document.querySelectorAll('[data-btn-state]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-btn-state]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const st = btn.dataset.btnState;
+          pgPrimaryBtn.disabled = st === 'disabled' || st === 'loading';
+          pgSecondaryBtn.disabled = st === 'disabled';
+          pgPrimaryBtn.textContent = st === 'loading' ? '處理中...' : '開始使用';
+        });
+      });
+
+      const pgPwInput = document.getElementById('pgPwInput');
+      document.getElementById('pgEyeBtn').addEventListener('click', () => {
+        pgPwInput.type = pgPwInput.type === 'password' ? 'text' : 'password';
+      });
+
+      pgPwInput.addEventListener('input', () => {
+        const val = pgPwInput.value;
+        const checks = {
+          length: val.length >= 9,
+          upper: /[A-Z]/.test(val),
+          lower: /[a-z]/.test(val),
+          digit: /\d/.test(val)
+        };
+        const met = Object.values(checks).filter(Boolean).length;
+        document.querySelectorAll('[data-pg-seg]').forEach((seg, idx) => {
+          seg.classList.remove('active', 'complete');
+          if (idx < met) seg.classList.add(met === 4 ? 'complete' : 'active');
+        });
+        Object.keys(checks).forEach((k) => {
+          const el = document.querySelector(`[data-pg-rule="${k}"]`);
+          if (el) el.classList.toggle('met', checks[k]);
+        });
+      });
+
+      // Code Export Snippets
+      const codeSnippets = {
+        ios: `// TriplyTheme.swift — Dusk Cinema (Dark & Light)
+import SwiftUI
+
+enum TriplyColors {
+    // Dark: Dusk Cinema
+    static let darkCanvas = Color(hex: 0x0A0B0E)
+    static let darkSurface = Color(hex: 0x14161B)
+    static let darkInkPrimary = Color(hex: 0xF7F5F0)
+    static let darkInkSecondary = Color(hex: 0x9CA3AF)
+    static let darkGlassFill = Color.white.opacity(0.06)
+    static let darkHairline = Color.white.opacity(0.12)
+
+    // Light: Morning Mist
+    static let lightCanvas = Color(hex: 0xF7F6F3)
+    static let lightSurface = Color(hex: 0xFFFFFF)
+    static let lightInkPrimary = Color(hex: 0x0A0B0E)
+    static let lightInkSecondary = Color(hex: 0x52555E)
+    static let lightGlassFill = Color.black.opacity(0.04)
+    static let lightHairline = Color.black.opacity(0.10)
+}
+
+enum TriplyTypography {
+    static let displayHero = Font.custom("PlusJakartaSans-Bold", size: 31)
+    static let headline = Font.custom("PlusJakartaSans-Bold", size: 27)
+    static let bodyInput = Font.custom("PlusJakartaSans-Medium", size: 15)
+    static let label = Font.custom("PlusJakartaSans-Medium", size: 13)
+    static let caption = Font.custom("PlusJakartaSans-Medium", size: 12)
+}`,
+        android: `// TriplyTheme.kt — Dusk Cinema (Jetpack Compose)
+package app.triply.ui.theme
+
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+
+object TriplyDarkColors {
+    val Canvas = Color(0xFF0A0B0E)
+    val Surface = Color(0xFF14161B)
+    val InkPrimary = Color(0xFFF7F5F0)
+    val InkSecondary = Color(0xFF9CA3AF)
+    val GlassFill = Color.White.copy(alpha = 0.06f)
+    val Hairline = Color.White.copy(alpha = 0.12f)
+    val Success = Color(0xFF34D399)
+    val Danger = Color(0xFFFB7185)
+}
+
+object TriplyLightColors {
+    val Canvas = Color(0xFFF7F6F3)
+    val Surface = Color(0xFFFFFFFF)
+    val InkPrimary = Color(0xFF0A0B0E)
+    val InkSecondary = Color(0xFF52555E)
+    val GlassFill = Color.Black.copy(alpha = 0.04f)
+    val Hairline = Color.Black.copy(alpha = 0.10f)
+    val Success = Color(0xFF15803D)
+    val Danger = Color(0xFFE11D48)
+}
+
+object TriplyType {
+    val DisplayHero = TextStyle(fontSize = 31.sp, lineHeight = 38.sp, fontWeight = FontWeight.Bold)
+    val Headline = TextStyle(fontSize = 27.sp, lineHeight = 34.sp, fontWeight = FontWeight.Bold)
+    val BodyInput = TextStyle(fontSize = 15.sp, lineHeight = 22.sp, fontWeight = FontWeight.Medium)
+    val Label = TextStyle(fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium)
+}`,
+        web: `/* triply-tokens.css — Dusk Cinema (Dark & Light) */
+:root[data-theme="dark"] {
+  --bg-canvas: #0A0B0E;
+  --bg-surface: #14161B;
+  --glass-fill: rgba(255, 255, 255, 0.06);
+  --hairline: rgba(255, 255, 255, 0.12);
+  --ink-primary: #F7F5F0;
+  --ink-secondary: #9CA3AF;
+  --cta-bg: #F7F5F0;
+  --cta-ink: #0A0B0E;
+  --success: #34D399;
+  --danger: #FB7185;
+}
+
+:root[data-theme="light"] {
+  --bg-canvas: #F7F6F3;
+  --bg-surface: #FFFFFF;
+  --glass-fill: rgba(10, 11, 14, 0.04);
+  --hairline: rgba(10, 11, 14, 0.10);
+  --ink-primary: #0A0B0E;
+  --ink-secondary: #52555E;
+  --cta-bg: #0A0B0E;
+  --cta-ink: #F7F5F0;
+  --success: #15803D;
+  --danger: #E11D48;
+}`
+      };
+
+      let activeCodeTab = 'ios';
+      const codeOutput = document.getElementById('codeOutput');
+
+      function renderCodeTab(tab) {
+        activeCodeTab = tab;
+        document.querySelectorAll('[data-code-tab]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.codeTab === tab);
+        });
+        codeOutput.textContent = codeSnippets[tab];
+      }
+
+      document.querySelectorAll('[data-code-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => renderCodeTab(btn.dataset.codeTab));
+      });
+
+      document.getElementById('copyCodeBtn').addEventListener('click', () => {
+        copyText(codeSnippets[activeCodeTab], activeCodeTab.toUpperCase() + ' 程式碼');
+      });
+
+      // Top Theme & Platform Switchers
+      const activePlatformBadge = document.getElementById('activePlatformBadge');
+
+      document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const t = btn.dataset.setTheme;
+          htmlEl.dataset.theme = t;
+          document.querySelectorAll('[data-set-theme]').forEach((b) => {
+            b.classList.toggle('active', b.dataset.setTheme === t);
+          });
+        });
+      });
+
+      function setPlatform(p) {
+        htmlEl.dataset.platform = p;
+        document.querySelectorAll('[data-set-platform]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.setPlatform === p);
+        });
+        const badgeMap = {
+          ios: '目前檢視：iOS (pt / SF Symbols)',
+          android: '目前檢視：Android (dp·sp / Material Symbols)',
+          web: '目前檢視：Web (px / SVG)'
+        };
+        activePlatformBadge.textContent = badgeMap[p];
+        renderTypeScale();
+        updateTypeTester();
+        renderSpacingAndRadius();
+        renderIcons();
+        renderCodeTab(p);
+      }
+
+      document.querySelectorAll('[data-set-platform]').forEach((btn) => {
+        btn.addEventListener('click', () => setPlatform(btn.dataset.setPlatform));
+      });
+
+      // Initial render
+      setPlatform('ios');
+
+      // Section 7: 4-Screen Live Interactive Preview Logic
+      const pvGrid = document.getElementById('previewPhonesGrid');
+      const pvFlowBar = document.getElementById('pvFlowBar');
+      const pvSlots = Array.from(document.querySelectorAll('.preview-slot'));
+      const pvStepBtns = Array.from(document.querySelectorAll('[data-pv-step]'));
+
+      function setPvScreen(name) {
+        pvSlots.forEach((s) => s.classList.toggle('is-active', s.dataset.previewScreen === name));
+        pvStepBtns.forEach((b) => b.classList.toggle('active', b.dataset.pvStep === name));
+      }
+
+      document.querySelectorAll('[data-pv-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.pvMode;
+          document.querySelectorAll('[data-pv-mode]').forEach((b) => {
+            b.classList.toggle('active', b.dataset.pvMode === mode);
+          });
+          pvGrid.classList.toggle('interactive', mode === 'interactive');
+          pvFlowBar.classList.toggle('show', mode === 'interactive');
+        });
+      });
+
+      pvStepBtns.forEach((btn) => btn.addEventListener('click', () => setPvScreen(btn.dataset.pvStep)));
+      document.querySelectorAll('[data-pv-go]').forEach((btn) => {
+        btn.addEventListener('click', () => setPvScreen(btn.dataset.pvGo));
+      });
+
+      document.querySelectorAll('[data-pv-eye]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const input = document.getElementById(btn.dataset.pvEye);
+          if (input) input.type = input.type === 'password' ? 'text' : 'password';
+        });
+      });
+
+      const pvLoginEmail = document.getElementById('pvLoginEmail');
+      const pvLoginPw = document.getElementById('pvLoginPw');
+      const pvLoginMsg = document.getElementById('pvLoginMsg');
+      const pvSignEmail = document.getElementById('pvSignEmail');
+      const pvSignPw = document.getElementById('pvSignPw');
+      const pvSignConfirm = document.getElementById('pvSignConfirm');
+      const pvSignupMsg = document.getElementById('pvSignupMsg');
+      const pvMatchStatus = document.getElementById('pvMatchStatus');
+      const pvHomeEmail = document.getElementById('pvHomeEmail');
+      const pvHomeToast = document.getElementById('pvHomeToast');
+
+      function showPvMsg(el, type, text) {
+        el.className = 'pv-feedback show ' + type;
+        el.textContent = text;
+      }
+
+      function clearPvMsg(el) {
+        el.className = 'pv-feedback';
+        el.textContent = '';
+      }
+
+      function updatePvStrength() {
+        const val = pvSignPw.value;
+        const checks = {
+          length: val.length >= 9,
+          upper: /[A-Z]/.test(val),
+          lower: /[a-z]/.test(val),
+          digit: /\d/.test(val)
+        };
+        const met = Object.values(checks).filter(Boolean).length;
+        document.querySelectorAll('[data-pv-seg]').forEach((seg, idx) => {
+          seg.classList.remove('active', 'complete');
+          if (idx < met) seg.classList.add(met === 4 ? 'complete' : 'active');
+        });
+        Object.keys(checks).forEach((k) => {
+          const el = document.querySelector(`[data-pv-rule="${k}"]`);
+          if (el) el.classList.toggle('met', checks[k]);
+        });
+        const c = pvSignConfirm.value;
+        if (!c) {
+          pvMatchStatus.textContent = '';
+          pvMatchStatus.style.color = '';
+        } else if (c === val) {
+          pvMatchStatus.textContent = '密碼相符';
+          pvMatchStatus.style.color = 'var(--success)';
+        } else {
+          pvMatchStatus.textContent = '密碼不一致';
+          pvMatchStatus.style.color = 'var(--danger)';
+        }
+      }
+
+      pvSignPw.addEventListener('input', updatePvStrength);
+      pvSignConfirm.addEventListener('input', updatePvStrength);
+
+      document.getElementById('pvFillDemoBtn').addEventListener('click', () => {
+        pvLoginEmail.value = 'traveler@triply.app';
+        pvLoginPw.value = 'Triply2026';
+        pvSignEmail.value = 'traveler@triply.app';
+        pvSignPw.value = 'Triply2026';
+        pvSignConfirm.value = 'Triply2026';
+        clearPvMsg(pvLoginMsg);
+        clearPvMsg(pvSignupMsg);
+        updatePvStrength();
+        showToast('已填入測試帳號資料');
+      });
+
+      document.getElementById('pvForgotBtn').addEventListener('click', () => {
+        showPvMsg(pvLoginMsg, 'info', '已將重設密碼說明寄至你的信箱（預覽模式）。');
+      });
+
+      const pvEmailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const pvPwRe = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{9,}$/;
+
+      document.getElementById('pvLoginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = pvLoginEmail.value.trim();
+        if (!pvEmailRe.test(email)) return showPvMsg(pvLoginMsg, 'error', '請輸入有效的電子郵件格式。');
+        if (!pvLoginPw.value) return showPvMsg(pvLoginMsg, 'error', '請輸入密碼。');
+        clearPvMsg(pvLoginMsg);
+        pvHomeEmail.textContent = email;
+        setPvScreen('home');
+        showToast('登入成功，已進入主頁');
+      });
+
+      document.getElementById('pvSignupForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = pvSignEmail.value.trim();
+        const pw = pvSignPw.value;
+        if (!pvEmailRe.test(email)) return showPvMsg(pvSignupMsg, 'error', '請輸入有效的電子郵件格式。');
+        if (!pvPwRe.test(pw)) return showPvMsg(pvSignupMsg, 'error', '密碼需至少 9 碼且含大小寫與數字。');
+        if (pw !== pvSignConfirm.value) return showPvMsg(pvSignupMsg, 'error', '確認密碼不一致。');
+        clearPvMsg(pvSignupMsg);
+        pvHomeEmail.textContent = email;
+        setPvScreen('home');
+        showToast('註冊成功，已進入主頁');
+      });
+
+      document.querySelectorAll('[data-pv-home-act]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          showPvMsg(pvHomeToast, 'info', btn.dataset.pvHomeAct + '（預覽模式）');
+        });
+      });
+
+      document.getElementById('pvLogoutBtn').addEventListener('click', () => {
+        clearPvMsg(pvHomeToast);
+        setPvScreen('intro');
+        showToast('已登出並回到歡迎頁');
+      });
+    })();
+  </script>
+</body>
+</html>
