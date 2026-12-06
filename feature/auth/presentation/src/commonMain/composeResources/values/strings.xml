@@ -12,7 +12,7 @@
     <string name="login_title">Welcome back</string>
     <string name="login_subtitle">Log in to your Triply account</string>
     <string name="login_cta">Log In</string>
-    <string name="login_no_account">Don\'t have an account?</string>
+    <string name="login_no_account">Don't have an account?</string>
     <string name="login_action_register">Create Account</string>
 
     <!-- Register -->
