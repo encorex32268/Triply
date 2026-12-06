@@ -9,5 +9,9 @@ kotlin {
             implementation(projects.core.domain)
             implementation(libs.compose.components.resources)
         }
+        commonTest.dependencies {
+            implementation(libs.kotlinx.coroutines.test)
+            implementation(libs.turbine)
+        }
     }
 }

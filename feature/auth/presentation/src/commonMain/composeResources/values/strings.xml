@@ -1,0 +1,45 @@
+<resources>
+    <!-- Brand / Intro -->
+    <string name="app_brand_name">Triply</string>
+    <string name="intro_badge">AI Smart Planning &amp; Flexible Editing</string>
+    <string name="intro_title">Less searching, more departing</string>
+    <string name="intro_subtitle">Let AI organize complex transit and routes so you can focus on the places you truly want to go.</string>
+    <string name="intro_cta_get_started">Get Started</string>
+    <string name="intro_already_have_account">Already have an account?</string>
+    <string name="intro_action_login">Log In</string>
+
+    <!-- Login -->
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Log in to your Triply account</string>
+    <string name="login_cta">Log In</string>
+    <string name="login_no_account">Don\'t have an account?</string>
+    <string name="login_action_register">Create Account</string>
+
+    <!-- Register -->
+    <string name="register_title">Create Account</string>
+    <string name="register_subtitle">Jump straight into planning your next trip</string>
+    <string name="register_cta">Create Account</string>
+    <string name="register_already_have_account">Already have an account?</string>
+    <string name="register_action_login">Log In</string>
+
+    <!-- Shared Fields & Validation -->
+    <string name="field_email_label">Email</string>
+    <string name="field_email_placeholder">name@example.com</string>
+    <string name="field_password_label">Password</string>
+    <string name="field_password_placeholder">Enter password</string>
+    <string name="field_set_password_placeholder">Set password</string>
+    <string name="field_confirm_password_label">Confirm Password</string>
+    <string name="field_confirm_password_placeholder">Re-enter password</string>
+
+    <string name="pw_rule_min_length">9+ chars</string>
+    <string name="pw_rule_uppercase">Uppercase</string>
+    <string name="pw_rule_lowercase">Lowercase</string>
+    <string name="pw_rule_digit">Digit</string>
+    <string name="pw_match_ok">Passwords match</string>
+    <string name="pw_match_error">Passwords do not match</string>
+
+    <string name="error_invalid_email">Please enter a valid email address.</string>
+    <string name="error_empty_password">Please enter your password.</string>
+    <string name="error_invalid_password_rules">Password must be at least 9 characters with uppercase, lowercase, and a digit.</string>
+    <string name="error_passwords_mismatch">Confirm password does not match.</string>
+</resources>

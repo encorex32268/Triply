@@ -1,0 +1,45 @@
+<resources>
+    <!-- Brand / Intro -->
+    <string name="app_brand_name">Triply</string>
+    <string name="intro_badge">AI 智慧排程與自由手排</string>
+    <string name="intro_title">少一點查資料，多一點出發</string>
+    <string name="intro_subtitle">讓 AI 整理好複雜的交通與動線，你只需要留心真正想去的地方。</string>
+    <string name="intro_cta_get_started">開始使用</string>
+    <string name="intro_already_have_account">已有帳號？</string>
+    <string name="intro_action_login">登入</string>
+
+    <!-- Login -->
+    <string name="login_title">歡迎回來</string>
+    <string name="login_subtitle">登入你的 Triply 帳號</string>
+    <string name="login_cta">登入</string>
+    <string name="login_no_account">還沒有帳號？</string>
+    <string name="login_action_register">建立帳號</string>
+
+    <!-- Register -->
+    <string name="register_title">建立帳號</string>
+    <string name="register_subtitle">完成後直接進入主頁規劃旅程</string>
+    <string name="register_cta">建立帳號</string>
+    <string name="register_already_have_account">已有帳號？</string>
+    <string name="register_action_login">登入</string>
+
+    <!-- Shared Fields & Validation -->
+    <string name="field_email_label">電子郵件</string>
+    <string name="field_email_placeholder">name@example.com</string>
+    <string name="field_password_label">密碼</string>
+    <string name="field_password_placeholder">輸入密碼</string>
+    <string name="field_set_password_placeholder">設定密碼</string>
+    <string name="field_confirm_password_label">確認密碼</string>
+    <string name="field_confirm_password_placeholder">再次輸入密碼</string>
+
+    <string name="pw_rule_min_length">9+ 字元</string>
+    <string name="pw_rule_uppercase">大寫</string>
+    <string name="pw_rule_lowercase">小寫</string>
+    <string name="pw_rule_digit">數字</string>
+    <string name="pw_match_ok">密碼相符</string>
+    <string name="pw_match_error">密碼不一致</string>
+
+    <string name="error_invalid_email">請輸入有效的電子郵件格式。</string>
+    <string name="error_empty_password">請輸入密碼。</string>
+    <string name="error_invalid_password_rules">密碼需至少 9 碼且含大小寫與數字。</string>
+    <string name="error_passwords_mismatch">確認密碼不一致。</string>
+</resources>

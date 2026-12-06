@@ -8,6 +8,7 @@ kotlin {
             implementation(projects.core.domain)
             implementation(libs.bundles.koin.common)
             implementation(libs.compose.components.resources)
+            implementation(libs.androidx.lifecycle.runtimeCompose)
         }
     }
 }

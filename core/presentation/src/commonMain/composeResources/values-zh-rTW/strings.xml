@@ -1,0 +1,16 @@
+<resources>
+    <string name="error_bad_request">請求格式有誤，請檢查輸入內容。</string>
+    <string name="error_request_timeout">連線逾時，請稍後再試。</string>
+    <string name="error_unauthorized">帳號或密碼錯誤，請重新確認。</string>
+    <string name="error_forbidden">沒有權限執行此操作。</string>
+    <string name="error_not_found">找不到請求的資源。</string>
+    <string name="error_conflict">此電子郵件已被註冊。</string>
+    <string name="error_too_many_requests">請求過於頻繁，請稍後再試。</string>
+    <string name="error_no_internet">無法連線至伺服器，請檢查網路狀態。</string>
+    <string name="error_payload_too_large">傳送的資料量過大。</string>
+    <string name="error_server">伺服器發生錯誤，請稍後再試。</string>
+    <string name="error_service_unavailable">服務暫時無法使用，請稍後再試。</string>
+    <string name="error_serialization">解析伺服器回應失敗。</string>
+    <string name="error_disk_full">儲存空間不足，請釋放空間後再試。</string>
+    <string name="error_unknown">發生未知錯誤，請稍後再試。</string>
+</resources>

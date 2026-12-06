@@ -1,0 +1,16 @@
+<resources>
+    <string name="error_bad_request">Invalid request. Please check your input.</string>
+    <string name="error_request_timeout">The request timed out. Please try again.</string>
+    <string name="error_unauthorized">Invalid credentials or session expired.</string>
+    <string name="error_forbidden">You do not have permission to perform this action.</string>
+    <string name="error_not_found">The requested resource was not found.</string>
+    <string name="error_conflict">This email is already registered.</string>
+    <string name="error_too_many_requests">Too many requests. Please wait a moment.</string>
+    <string name="error_no_internet">Unable to connect. Please check your network.</string>
+    <string name="error_payload_too_large">The request payload is too large.</string>
+    <string name="error_server">Server error. Please try again later.</string>
+    <string name="error_service_unavailable">Service temporarily unavailable.</string>
+    <string name="error_serialization">Failed to parse server response.</string>
+    <string name="error_disk_full">Storage is full. Please free up some space.</string>
+    <string name="error_unknown">An unexpected error occurred.</string>
+</resources>
