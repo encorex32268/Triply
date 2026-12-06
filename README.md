@@ -1,31 +1,39 @@
-This is a Kotlin Multiplatform project targeting Android, iOS.
+# Triply
 
-* [/iosApp](./iosApp/iosApp) contains an iOS application. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+A Kotlin Multiplatform (KMP) and Compose Multiplatform trip-planning application targeting **Android** and **iOS**.
 
-* [/shared](./shared/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./shared/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./shared/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./shared/src/jvmMain/kotlin)
-    folder is the appropriate location.
+## Screenshots (Android)
 
-### Running the apps
+### Authentication Flow
 
-Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
+| Intro | Login | Register |
+| :---: | :---: | :---: |
+| <img src="./screenshots/android/01_intro.png" width="220" alt="Intro Screen" /> | <img src="./screenshots/android/02_login.png" width="220" alt="Login Screen" /> | <img src="./screenshots/android/03_register.png" width="220" alt="Register Screen" /> |
 
-- Android app: `./gradlew :androidApp:assembleDebug`
-- iOS app: open the [/iosApp](./iosApp) directory in Xcode and run it from there.
+### Trips & Planning Flow
 
-### Running tests
+| Trip List | Create Trip Mode | AI Trip Planner | Manual Trip Planner |
+| :---: | :---: | :---: | :---: |
+| <img src="./screenshots/android/04_trip_list.png" width="200" alt="Trip List Screen" /> | <img src="./screenshots/android/05_create_trip_mode.png" width="200" alt="Create Trip Mode Screen" /> | <img src="./screenshots/android/06_ai_planner.png" width="200" alt="AI Trip Planner Screen" /> | <img src="./screenshots/android/07_manual_planner.png" width="200" alt="Manual Trip Planner Screen" /> |
 
-Use the run button in your IDE's editor gutter, or run tests using Gradle tasks:
+## Project Structure
 
-- Android tests: `./gradlew :shared:testAndroidHostTest`
-- iOS tests: `./gradlew :shared:iosSimulatorArm64Test`
+- **`:androidApp`** — Android application entry point
+- **`:composeApp`** — Shared Compose Multiplatform root, navigation wiring, and Koin initialization (exports `ComposeApp` framework for iOS)
+- **`iosApp/`** — iOS Xcode project hosting the shared Compose UI
+- **`:core:*`** — Shared foundational modules (`:core:domain`, `:core:data`, `:core:presentation`, `:core:designsystem`)
+- **`:feature:auth:*`** — Authentication feature (`domain`, `data`, `presentation`)
+- **`:feature:trips:*`** — Trips home & planning mode feature (`domain`, `data`, `presentation`)
+- **`:build-logic`** — Gradle 9 convention plugins (`com.lihan.triply.convention.*`)
 
----
+## Build & Verification
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+- **Android build & unit tests**:
+  ```bash
+  ./gradlew :androidApp:assembleDebug testAndroidHostTest
+  ```
+- **iOS framework link**:
+  ```bash
+  DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer ./gradlew :composeApp:linkDebugFrameworkIosSimulatorArm64
+  ```
+- **iOS app**: Open `./iosApp` in Xcode and run on an iOS Simulator or device.
