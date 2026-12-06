@@ -12,6 +12,9 @@ kotlin {
             implementation(projects.feature.auth.domain)
             implementation(projects.feature.auth.data)
             implementation(projects.feature.auth.presentation)
+            implementation(projects.feature.trips.domain)
+            implementation(projects.feature.trips.data)
+            implementation(projects.feature.trips.presentation)
 
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)

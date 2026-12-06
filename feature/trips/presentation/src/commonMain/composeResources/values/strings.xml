@@ -1,0 +1,29 @@
+<resources>
+    <string name="trips_home_greeting">Ready for your next journey?</string>
+    <string name="trips_home_section_title">Planned trips</string>
+    <string name="trips_cd_logout">Log out</string>
+    <string name="trips_logout_dialog_title">Log out of Triply?</string>
+    <string name="trips_logout_dialog_message">You will need to sign in again to view and plan your trips.</string>
+    <string name="trips_logout_dialog_cancel">Cancel</string>
+    <string name="trips_logout_dialog_confirm">Log out</string>
+    <string name="trips_source_ai_draft">AI Draft</string>
+    <string name="trips_source_manual">Manual</string>
+    <string name="trips_card_meta_format">%1$s · %2$d stops</string>
+    <string name="trips_empty_title">No planned trips yet</string>
+    <string name="trips_empty_subtitle">Tap the button below to plan your first trip with AI or manually.</string>
+    <string name="trips_fab_new_trip">New Trip</string>
+    <string name="trips_create_mode_top_title">New Trip</string>
+    <string name="trips_create_mode_headline">Choose how to plan</string>
+    <string name="trips_create_mode_subtitle">Pick AI conversation to connect spots automatically, or curate every stop yourself.</string>
+    <string name="trips_mode_ai_title">Plan with AI</string>
+    <string name="trips_mode_ai_badge">Recommended</string>
+    <string name="trips_mode_ai_desc">Chat with AI to turn your ideas and must-see spots into a complete itinerary.</string>
+    <string name="trips_mode_manual_title">Plan manually</string>
+    <string name="trips_mode_manual_desc">Curate each day's stops and schedule at your own pace.</string>
+    <string name="trips_placeholder_badge">Coming soon</string>
+    <string name="trips_placeholder_ai_title">AI Trip Planner</string>
+    <string name="trips_placeholder_ai_desc">Conversational AI itinerary planning will be available here in the next update.</string>
+    <string name="trips_placeholder_manual_title">Manual Trip Planner</string>
+    <string name="trips_placeholder_manual_desc">Manual day-by-day itinerary curation will be available here in the next update.</string>
+    <string name="trips_placeholder_back_cta">Back to options</string>
+</resources>

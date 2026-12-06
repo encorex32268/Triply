@@ -1,0 +1,29 @@
+<resources>
+    <string name="trips_home_greeting">準備好下一段旅程了嗎？</string>
+    <string name="trips_home_section_title">已規劃的旅程</string>
+    <string name="trips_cd_logout">登出</string>
+    <string name="trips_logout_dialog_title">確定要登出嗎？</string>
+    <string name="trips_logout_dialog_message">登出後需要重新登入才能檢視與規劃旅程。</string>
+    <string name="trips_logout_dialog_cancel">取消</string>
+    <string name="trips_logout_dialog_confirm">登出</string>
+    <string name="trips_source_ai_draft">AI 初稿</string>
+    <string name="trips_source_manual">手動規劃</string>
+    <string name="trips_card_meta_format">%1$s · 含 %2$d 個景點</string>
+    <string name="trips_empty_title">還沒有規劃好的旅程</string>
+    <string name="trips_empty_subtitle">點擊右下角按鈕，讓 AI 幫你規劃或手動建立第一段旅程。</string>
+    <string name="trips_fab_new_trip">新增旅程</string>
+    <string name="trips_create_mode_top_title">新增旅程</string>
+    <string name="trips_create_mode_headline">選擇你的規劃方式</string>
+    <string name="trips_create_mode_subtitle">透過 AI 對話串起想去的地方，或親手安排每一天的步調。</string>
+    <string name="trips_mode_ai_title">AI 規劃</string>
+    <string name="trips_mode_ai_badge">推薦</string>
+    <string name="trips_mode_ai_desc">告訴 AI 想去的景點或風格，一來一回串起順暢動線。</string>
+    <string name="trips_mode_manual_title">手動規劃</string>
+    <string name="trips_mode_manual_desc">自由新增每日景點與順序，照自己的步調安排每一刻。</string>
+    <string name="trips_placeholder_badge">即將推出</string>
+    <string name="trips_placeholder_ai_title">AI 對話規劃行程</string>
+    <string name="trips_placeholder_ai_desc">透過 AI 對話建立與調整行程的功能將於下個階段推出。</string>
+    <string name="trips_placeholder_manual_title">手動規劃行程</string>
+    <string name="trips_placeholder_manual_desc">自由編排每日景點與行程細節的功能將於下個階段推出。</string>
+    <string name="trips_placeholder_back_cta">返回選擇</string>
+</resources>
